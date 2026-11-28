@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Introdução ao Celery com Django e Redis | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">
+            Introdução ao Celery com Django e Redis
+          </h1>
+          <p class="post-meta">Python | Django | Celery e Redis</p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>🚀 Por que distribuir tarefas?</h2>
+              <p class="post-detail-text">
+                Em aplicações web, algumas operações podem levar vários
+                segundos ou minutos, como enviar e-mails, processar arquivos
+                ou gerar relatórios. Executá-las durante uma requisição HTTP
+                pode manter o usuário aguardando e prejudicar a resposta da
+                aplicação.
+              </p>
+              <p class="post-detail-text">
+                A programação distribuída permite delegar tarefas para
+                processos independentes, que trabalham de forma assíncrona e,
+                quando necessário, em paralelo. Assim, o Django recebe a
+                requisição e encaminha o trabalho demorado para execução em
+                segundo plano, sem realizá-lo diretamente naquele momento.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>⚙️ Como Django, Celery e Redis trabalham juntos?</h2>
+              <p class="post-detail-text">
+                O Celery organiza e distribui tarefas para processos chamados
+                Workers. Entre a aplicação e esses processos existe o Broker,
+                responsável por receber as tarefas e mantê-las em uma fila
+                até que possam ser executadas.
+              </p>
+              <p class="post-detail-text">
+                O Redis pode atuar como Broker nesse fluxo. A aplicação Django
+                solicita a execução de uma tarefa ao Celery por mecanismos
+                como <code>delay()</code> ou <code>apply_async()</code>. O
+                Celery encaminha a mensagem ao Broker, e os Workers disponíveis
+                consomem e executam as tarefas. O <code>delay()</code> é o
+                atalho mais simples; <code>apply_async()</code> oferece opções
+                adicionais de execução.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>👷 O papel dos Workers</h2>
+              <p class="post-detail-text">
+                Workers são processos independentes que executam as tarefas
+                recebidas. Vários podem trabalhar simultaneamente: enquanto um
+                está ocupado, outros processam tarefas diferentes, e novas
+                solicitações aguardam na fila. Essa distribuição aproveita
+                melhor os recursos e aumenta a capacidade de processamento.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>📦 Broker não é Result Backend</h2>
+              <p class="post-detail-text">
+                Esses componentes têm funções diferentes. O Broker transporta
+                e organiza as mensagens que representam as tarefas. Já o Result
+                Backend pode armazenar informações sobre o estado e o resultado
+                de uma execução, permitindo consultas posteriores. Esse
+                armazenamento não é ativado por padrão: precisa ser
+                configurado quando os resultados forem necessários.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🔄 Visualizando o fluxo</h2>
+              <p class="post-detail-text">
+                A comunicação segue esta sequência: aplicação → Django →
+                Celery → Broker (Redis) → Workers → resultado. A requisição é
+                recebida normalmente, a tarefa entra na fila e um Worker a
+                executa em segundo plano. Assim, o processamento pesado não
+                bloqueia o fluxo principal da aplicação.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>✅ Quando utilizar?</h2>
+              <p class="post-detail-text">
+                Essa arquitetura é útil para envio de e-mails, processamento
+                de imagens e documentos, geração de relatórios, integrações
+                externas e outras rotinas demoradas. O objetivo é separar o
+                atendimento da requisição do trabalho que pode ser executado
+                posteriormente.
+              </p>
+
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_python_django.html"
+                  >Voltar para Postagens Python / Django</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/d6vgDni3"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
