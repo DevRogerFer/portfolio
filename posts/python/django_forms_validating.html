@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Enviando e validando formulários no Django Forms | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">
+            Enviando e validando formulários no Django Forms
+          </h1>
+          <p class="post-meta">Python | Django | Formulários</p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>📝 Enviando e validando formulários no Django Forms</h2>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>📩 Do preenchimento ao processamento</h2>
+              <p class="post-detail-text">
+                Receber informações de usuários é uma etapa comum em
+                aplicações web. Com o Django Forms, esse processo fica mais
+                organizado: o framework ajuda a apresentar os campos, receber
+                os dados, validar as informações e disponibilizar valores
+                tratados para a aplicação.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🔄 GET e POST: cada método tem sua função</h2>
+              <p class="post-detail-text">
+                Ao acessar a página, a aplicação pode usar <code>GET</code>
+                para criar e exibir um formulário vazio. Nesse momento, temos
+                um formulário unbound, ainda sem dados associados.
+              </p>
+              <p class="post-detail-text">
+                Depois do preenchimento, o usuário envia os dados por
+                <code>POST</code>. A view recebe essas informações e cria
+                uma nova instância do formulário vinculada ao conteúdo
+                recebido. Agora, o formulário é bound e pode ser validado.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🛡️ Proteção CSRF no envio</h2>
+              <p class="post-detail-text">
+                Em formulários internos enviados por <code>POST</code>,
+                mantenha a proteção CSRF do Django habilitada e inclua o token
+                correspondente no template. Esse mecanismo ajuda a impedir
+                envios não autorizados em nome de um usuário autenticado.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>✅ is_valid(): valide antes de processar</h2>
+              <p class="post-detail-text">
+                O método <code>is_valid()</code> executa as validações
+                definidas pelos campos. Tipos como inteiro, data e e-mail
+                verificam se os valores possuem o formato esperado. Se tudo
+                estiver correto, o método retorna verdadeiro; caso contrário,
+                retorna falso e disponibiliza mensagens de erro associadas
+                aos campos.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🧹 Trabalhe com cleaned_data</h2>
+              <p class="post-detail-text">
+                Após a validação bem-sucedida, os valores tratados ficam
+                disponíveis em <code>cleaned_data</code>. Esse dicionário
+                contém dados limpos e convertidos para os tipos Python
+                adequados. Uma data, por exemplo, passa a ser um objeto de
+                data, facilitando seu uso nas regras da aplicação.
+              </p>
+              <p class="post-detail-text">
+                Quando existem erros, renderize novamente o formulário
+                vinculado, preservando os valores preenchidos e permitindo
+                que o usuário corrija apenas o necessário. Assim, não precisa
+                começar tudo novamente.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>⚙️ Boas práticas</h2>
+              <ul class="post-detail-list">
+                <li>
+                  • Use GET para consultas que não alteram o sistema e POST
+                  para operações que enviam ou modificam dados.
+                </li>
+                <li>
+                  • Valide as informações no servidor antes de processá-las.
+                </li>
+                <li>• Prefira cleaned_data aos valores brutos recebidos.</li>
+                <li>• Apresente erros claros e mantenha a proteção CSRF ativa.</li>
+                <li>
+                  • Lembre-se: validar não significa salvar. Após a validação,
+                  a aplicação ainda precisa executar o processamento ou a
+                  gravação necessária.
+                </li>
+              </ul>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🚀 Conclusão</h2>
+              <p class="post-detail-text">
+                O fluxo de formulários no Django combina exibição, recebimento,
+                validação e tratamento dos dados. Com formulários bound e
+                unbound, <code>is_valid()</code> e <code>cleaned_data</code>,
+                é possível criar funcionalidades mais seguras, consistentes e
+                fáceis de manter.
+              </p>
+
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_python_django.html"
+                  >Voltar para Postagens Python / Django</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/dAwSknb5"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
