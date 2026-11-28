@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Personalizando formulários Django com CSS | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">Personalizando formulários Django com CSS</h1>
+          <p class="post-meta">Python | Django | Formulários e CSS</p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>✨ Formulários funcionais também precisam de uma boa apresentação</h2>
+              <p class="post-detail-text">
+                O Django Forms facilita a criação de campos HTML a partir de
+                definições feitas em Python. Porém, a renderização automática
+                não significa que o formulário já terá a identidade visual da
+                aplicação. Para personalizar a aparência, podemos combinar os
+                elementos gerados pelo Django com regras CSS próprias, sem
+                precisar construir manualmente cada campo.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🧩 Identifique cada campo automaticamente</h2>
+              <p class="post-detail-text">
+                Ao renderizar um formulário, o Django gera atributos HTML que
+                ajudam a identificar seus elementos. Entre eles estão os
+                atributos <code>id</code>, normalmente formados pelo prefixo
+                <code>id_</code> seguido do nome do campo. Assim, campos como
+                nome e idade podem receber identificadores próprios, permitindo
+                selecionar cada entrada individualmente no CSS.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🎯 Aplique estilos específicos</h2>
+              <p class="post-detail-text">
+                Com seletores de ID, é possível personalizar cada campo de
+                maneira independente. Por exemplo, um campo de nome pode
+                receber uma borda vermelha de 1 pixel, enquanto o campo de
+                idade pode utilizar uma borda azul de 2 pixels. Dessa forma,
+                o desenvolvedor consegue destacar informações, diferenciar
+                campos e criar uma interface alinhada ao restante do projeto.
+              </p>
+              <p class="post-detail-text">
+                Essas regras podem ser organizadas em uma folha de estilos
+                externa ou em um bloco de estilo do template, conforme a
+                organização adotada pela aplicação. O importante é manter
+                os estilos separados da definição dos campos sempre que isso
+                favorecer a manutenção do projeto.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🛠️ E quando o formulário cresce?</h2>
+              <p class="post-detail-text">
+                A personalização por ID funciona bem quando precisamos atingir
+                campos específicos. Em formulários maiores ou em componentes
+                reutilizáveis, também vale considerar classes CSS adicionadas
+                aos widgets. O Django permite configurar atributos HTML dos
+                widgets, como classes e identificadores, oferecendo mais
+                flexibilidade para aplicar estilos compartilhados e integrar
+                bibliotecas visuais.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>♿ Atenção à usabilidade</h2>
+              <p class="post-detail-text">
+                A aparência não deve comprometer a compreensão do formulário.
+                Mantenha rótulos associados aos campos, contraste adequado,
+                estados de foco visíveis e mensagens de erro fáceis de
+                identificar. O CSS melhora a experiência visual, mas não
+                substitui a validação dos dados nem os recursos de
+                acessibilidade.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>✅ Conclusão</h2>
+              <p class="post-detail-text">
+                Personalizar o CSS dos formulários Django permite transformar
+                campos gerados automaticamente em componentes coerentes com
+                a identidade visual da aplicação. Ao aproveitar os
+                identificadores e atributos dos widgets, você ganha controle
+                sobre a interface sem perder as vantagens de organização e
+                produtividade do Django Forms.
+              </p>
+
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_python_django.html"
+                  >Voltar para Postagens Python / Django</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/dVc-wuFf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
