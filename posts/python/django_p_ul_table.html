@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Utilizando formulários como P, UL e TABLE no Django | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">
+            Utilizando formulários como P, UL e TABLE no Django
+          </h1>
+          <p class="post-meta">Python | Django | Formulários</p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>📝 Utilizando formulários como P, UL e TABLE no Django</h2>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🎨 Um formulário, diferentes apresentações</h2>
+              <p class="post-detail-text">
+                O Django Forms facilita a criação de formulários e permite
+                escolher como seus campos serão organizados no HTML. Com os
+                métodos <code>as_p()</code>, <code>as_ul()</code> e
+                <code>as_table()</code>, a mesma estrutura definida em Python
+                pode ganhar apresentações diferentes diretamente no template,
+                sem precisar recriar cada campo manualmente.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>📄 1. as_p(): campos em parágrafos</h2>
+              <p class="post-detail-text">
+                Essa opção organiza cada campo dentro de um elemento de
+                parágrafo. É uma alternativa simples para formulários curtos,
+                como cadastros e formulários de contato, mantendo os campos
+                em uma sequência vertical e fácil de acompanhar.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>📋 2. as_ul(): campos em lista</h2>
+              <p class="post-detail-text">
+                Aqui, cada campo é renderizado como um item de lista não
+                ordenada. Um detalhe importante: o método gera os itens da
+                lista, mas não cria as tags externas da lista. Por isso, a
+                estrutura precisa ser envolvida por uma lista HTML no template.
+                Essa apresentação pode ser útil quando a interface pede uma
+                organização visual em itens.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>📊 3. as_table(): campos em tabela</h2>
+              <p class="post-detail-text">
+                Nesse formato, os campos são organizados em linhas de tabela,
+                com rótulos e entradas distribuídos em células. Assim como na
+                lista, o método gera as linhas, mas a estrutura externa da
+                tabela deve ser definida no template. Essa opção pode ajudar
+                em interfaces tabulares, embora tabelas devam ser reservadas
+                para dados que realmente tenham relação tabular.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>⚙️ O que muda — e o que não muda?</h2>
+              <p class="post-detail-text">
+                Esses métodos alteram a forma como os campos são apresentados,
+                não a definição do formulário nem suas regras de validação.
+                A estrutura externa do formulário, o destino do envio e o botão
+                de submissão continuam sob responsabilidade do template. Em
+                envios pelo método <code>POST</code>, mantenha a proteção CSRF
+                habilitada e inclua o token correspondente.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>♿ Uma observação sobre o Django 6.1</h2>
+              <p class="post-detail-text">
+                Embora <code>as_p()</code>, <code>as_ul()</code> e
+                <code>as_table()</code> continuem disponíveis, a documentação
+                atual recomenda <code>as_div()</code> como opção padrão. Seu
+                modelo de renderização utiliza agrupamentos com elementos de
+                formulário que favorecem a navegação por leitores de tela.
+                Portanto, escolha a apresentação considerando não só a
+                aparência, mas também a semântica e a acessibilidade.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>✅ Conclusão</h2>
+              <p class="post-detail-text">
+                Com Django Forms, você pode manter a definição dos campos
+                centralizada e adaptar sua apresentação às necessidades da
+                interface. Conhecer essas opções ajuda a construir formulários
+                mais organizados, consistentes e fáceis de manter.
+              </p>
+
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_python_django.html"
+                  >Voltar para Postagens Python / Django</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/dndCFitC"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
