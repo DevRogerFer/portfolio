@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Retry no Celery: tarefas assíncronas mais resilientes | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">
+            Retry no Celery: como tornar tarefas assíncronas mais resilientes?
+          </h1>
+          <p class="post-meta">Python | Django | Celery</p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>
+                🔁 Retry no Celery: como tornar tarefas assíncronas mais resilientes?
+              </h2>
+              <p class="post-detail-text">
+                Com Django e Celery, tarefas como envio de e-mails, integração
+                com APIs e processamento de arquivos podem ser delegadas a
+                workers, sem bloquear o fluxo principal da aplicação.
+              </p>
+              <p class="post-detail-text">
+                Mas o que acontece quando uma tarefa falha?
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>⚙️ O que é Retry?</h2>
+              <p class="post-detail-text">
+                Retry é o mecanismo que permite enviar novamente uma tarefa
+                para execução após uma falha. Ele é especialmente útil em
+                situações temporárias, como instabilidade de rede ou
+                indisponibilidade momentânea de um serviço externo.
+              </p>
+              <p class="post-detail-text">
+                Em vez de tratar a primeira falha como definitiva, o Celery
+                pode agendar uma nova tentativa, permitindo que a operação
+                seja concluída quando o problema deixar de existir.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🧩 Retry manual e automático</h2>
+              <p class="post-detail-text">
+                Com <code>bind=True</code>, a tarefa tem acesso à própria
+                instância por meio de <code>self</code> e pode solicitar uma
+                nova tentativa manual com <code>self.retry()</code>. Isso
+                permite avaliar o erro antes de repetir.
+              </p>
+              <p class="post-detail-text">
+                Outra possibilidade é utilizar <code>autoretry_for</code>,
+                que configura o Celery para repetir automaticamente a tarefa
+                quando determinadas exceções ocorrerem. Assim, o comportamento
+                fica direcionado aos erros que podem ser temporários.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>⏱️ Limites e intervalos</h2>
+              <p class="post-detail-text">
+                O parâmetro <code>max_retries</code> define o número máximo
+                de novas tentativas. Já <code>default_retry_delay</code>
+                determina o tempo de espera, em segundos, antes de repetir a
+                execução.
+              </p>
+              <p class="post-detail-text">
+                Para operações que dependem de serviços externos, também é
+                possível utilizar o backoff exponencial: o intervalo aumenta
+                progressivamente a cada tentativa. O jitter adiciona uma
+                variação aleatória a essa espera, evitando que muitas tarefas
+                sejam retomadas ao mesmo tempo e provoquem sobrecarga.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>📊 Monitoramento e boas práticas</h2>
+              <p class="post-detail-text">
+                Com o Flower, é possível acompanhar workers, consultar o
+                histórico e visualizar estados como <code>RETRY</code>,
+                <code>SUCCESS</code> e <code>FAILURE</code>, facilitando a
+                identificação de falhas.
+              </p>
+              <p class="post-detail-text">
+                É fundamental selecionar as exceções que realmente justificam
+                uma nova tentativa. Repetir erros permanentes, como dados
+                inválidos ou violações de regras de negócio, apenas consome
+                recursos. Também é importante projetar tarefas idempotentes,
+                que possam ser executadas mais de uma vez sem duplicar
+                efeitos, como cobranças ou envios.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🚀 Conclusão</h2>
+              <p class="post-detail-text">
+                O Retry aumenta a resiliência de aplicações que utilizam
+                Celery. Ao combinar tratamento adequado de exceções, limites
+                de tentativas, intervalos inteligentes e monitoramento, é
+                possível lidar melhor com falhas temporárias e construir
+                processos assíncronos mais confiáveis.
+              </p>
+              <p class="post-detail-text">
+                Mais do que repetir uma tarefa, o objetivo é recuperar sua
+                execução de maneira controlada, previsível e segura.
+              </p>
+
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_python_django.html"
+                  >Voltar para Postagens Python / Django</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://www.linkedin.com/posts/devrogerfer_django-python-celery-activity-7532045781311217664-Xojx?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAA6hXl8Bda0blKRhIl4yOmoURpoppCReiqw"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
