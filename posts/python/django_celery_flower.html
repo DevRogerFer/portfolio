@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Introdução ao Flower: monitoramento visual para aplicações Celery | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">
+            Introdução ao Flower: monitoramento visual para aplicações Celery
+          </h1>
+          <p class="post-meta">Python | Django | Celery e Flower</p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>🌸 Introdução ao Flower: monitoramento visual para aplicações Celery</h2>
+              <p class="post-detail-text">
+                Quando uma aplicação Django precisa executar tarefas demoradas,
+                como enviar e-mails, processar arquivos ou gerar relatórios, o
+                Celery permite delegar esse trabalho a processos independentes,
+                sem bloquear a requisição do usuário.
+              </p>
+              <p class="post-detail-text">
+                Mas como acompanhar o que acontece depois que uma tarefa é
+                enviada? É nesse cenário que entra o Flower.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🔎 O que é o Flower?</h2>
+              <p class="post-detail-text">
+                O Flower é uma aplicação web de código aberto para monitorar e
+                administrar clusters Celery. Ele apresenta informações em
+                tempo real sobre workers, filas e tarefas, oferecendo uma visão
+                do processamento que normalmente seria acompanhado pelo
+                terminal.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>⚙️ O que podemos acompanhar?</h2>
+              <p class="post-detail-text">Na interface, é possível visualizar:</p>
+              <ul class="post-detail-list">
+                <li>
+                  Workers: status, atividade e estatísticas dos processos que
+                  executam as tarefas.
+                </li>
+                <li>
+                  Tasks: histórico, estado, horário de recebimento, duração,
+                  argumentos e worker responsável.
+                </li>
+                <li>
+                  Filas e Broker: estatísticas das filas usadas na comunicação
+                  entre a aplicação e os workers.
+                </li>
+                <li>
+                  Execuções: tarefas em andamento, concluídas, com falha ou
+                  aguardando novas tentativas.
+                </li>
+              </ul>
+              <p class="post-detail-text">
+                Cada tarefa possui um identificador único (UUID), que facilita
+                localizar sua execução e analisar detalhes. Estados como
+                <code>SUCCESS</code>, <code>FAILURE</code> e
+                <code>RETRY</code> ajudam a entender o resultado e identificar
+                situações que exigem atenção.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🚀 Como começar?</h2>
+              <p class="post-detail-text">
+                A instalação é feita pelo gerenciador de pacotes Python. Depois,
+                o Flower é iniciado associado à aplicação Celery e ao broker
+                configurado. Por padrão, a interface utiliza a porta 5555, mas
+                ela pode ser alterada. Em ambiente local, basta acessá-la pelo
+                navegador usando o endereço e a porta definidos na
+                inicialização.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🔐 Atenção à segurança</h2>
+              <p class="post-detail-text">
+                O painel reúne informações operacionais e oferece recursos de
+                administração. Por isso, não deve ficar exposto sem proteção.
+                O Flower oferece autenticação por usuário e senha (HTTP Basic
+                Auth), além de opções com provedores OAuth. Em produção,
+                configure a autenticação e restrinja o acesso conforme a
+                necessidade do ambiente.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>💡 Por que utilizar?</h2>
+              <p class="post-detail-text">
+                O Flower facilita a observabilidade da arquitetura assíncrona:
+                ajuda a identificar workers indisponíveis, acompanhar tarefas
+                demoradas, localizar falhas e compreender o comportamento das
+                filas. Ele não substitui o Celery nem o broker; complementa a
+                solução com uma camada visual de monitoramento e gerenciamento.
+              </p>
+              <p class="post-detail-text">
+                Em projetos Django com Celery, acompanhar o processamento é
+                tão importante quanto enviar tarefas. Com o Flower, a equipe
+                ganha visibilidade sobre o que acontece em segundo plano e mais
+                recursos para investigar problemas e manter a aplicação
+                confiável.
+              </p>
+
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_python_django.html"
+                  >Voltar para Postagens Python / Django</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://www.linkedin.com/posts/devrogerfer_django-python-celery-activity-7531685502949953537-RTuL?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAA6hXl8Bda0blKRhIl4yOmoURpoppCReiqw"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
