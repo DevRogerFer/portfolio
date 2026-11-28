@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>As 3 formas de lidar com formulários no Django | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">
+            As 3 formas de lidar com formulários no Django
+          </h1>
+          <p class="post-meta">Python | Django | Formulários</p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>📝 As 3 formas de lidar com formulários no Django</h2>
+              <p class="post-detail-text">
+                Formulários são essenciais para receber informações dos
+                usuários, seja em um cadastro, uma busca ou uma tela de
+                contato. No Django, existem diferentes abordagens para
+                construí-los, e cada uma oferece níveis distintos de
+                controle, organização e reaproveitamento.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🌐 1. Formulários com HTML puro</h2>
+              <p class="post-detail-text">
+                A primeira opção é criar os campos diretamente no template,
+                usando os elementos HTML. Você controla a estrutura visual,
+                os campos, o destino do envio e o método HTTP. O método
+                <code>GET</code> é adequado para consultas, como pesquisas,
+                pois coloca os parâmetros na URL. Já o <code>POST</code>
+                deve ser usado quando o envio altera dados ou executa uma
+                ação, como salvar um cadastro. Nessa abordagem, a aplicação
+                precisa tratar manualmente o recebimento, a validação e o
+                processamento das informações.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>⚙️ 2. Django Forms (forms.Form)</h2>
+              <p class="post-detail-text">
+                Com Django Forms, os campos são definidos em Python, e o
+                framework ajuda a gerar a representação HTML, validar os
+                valores enviados e disponibilizar mensagens de erro. Isso
+                reduz a repetição de tarefas e deixa as regras de validação
+                organizadas em um só lugar. A view recebe os dados, verifica
+                se são válidos e trabalha com os valores tratados antes de
+                realizar a ação necessária.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🗃️ 3. ModelForm (forms.ModelForm)</h2>
+              <p class="post-detail-text">
+                Quando o formulário está ligado a um modelo do banco de
+                dados, o <code>ModelForm</code> pode gerar os campos com
+                base na estrutura desse modelo. Assim, você evita declarar
+                tudo novamente e facilita operações de criação e edição de
+                registros. Ainda é importante escolher explicitamente quais
+                campos podem ser enviados pelo usuário, para não expor
+                informações que não deveriam ser editáveis.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🛡️ Cuidados importantes</h2>
+              <p class="post-detail-text">
+                Independentemente da abordagem, valide os dados no servidor
+                e não confie apenas na validação do navegador. Em
+                formulários enviados por <code>POST</code>, mantenha a
+                proteção CSRF do Django habilitada e inclua o token de
+                proteção no template. Também apresente os erros de forma
+                clara para que o usuário possa corrigir as informações sem
+                precisar preencher tudo novamente.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>✅ Qual escolher?</h2>
+              <p class="post-detail-text">
+                HTML puro oferece controle manual; Django Forms organiza
+                campos e validações; e ModelForm integra o formulário a um
+                modelo. A melhor opção depende do objetivo da
+                funcionalidade, do nível de personalização e da relação dos
+                dados com o banco. Entender essas diferenças ajuda a criar
+                aplicações mais seguras, organizadas e fáceis de manter.
+              </p>
+
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_python_django.html"
+                  >Voltar para Postagens Python / Django</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/dq65546D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
