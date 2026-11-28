@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>ModelForm: formulários integrados aos modelos Django | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">
+            ModelForm: formulários integrados aos modelos Django
+          </h1>
+          <p class="post-meta">Python | Django | Formulários</p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>🧩 Menos repetição, mais integração</h2>
+              <p class="post-detail-text">
+                Em aplicações conectadas a bancos de dados, é comum que os
+                campos de um formulário correspondam aos atributos de um
+                modelo. Recriar cada campo manualmente gera repetição e
+                aumenta a manutenção. Para esse cenário, o Django oferece o
+                ModelForm, recurso que transforma a estrutura de um Model em
+                um formulário.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🏗️ Do Model ao ModelForm</h2>
+              <p class="post-detail-text">
+                Imagine um sistema de gerenciamento de livros. O modelo Book
+                reúne informações como título, descrição e autor. Após definir
+                o modelo e executar as migrações para criar sua estrutura no
+                banco, é possível construir um formulário baseado nele, sem
+                declarar novamente todos os campos.
+              </p>
+              <p class="post-detail-text">
+                O ModelForm utiliza uma classe interna chamada Meta para
+                identificar o modelo de origem e determinar quais campos
+                farão parte do formulário. Essa configuração conecta a
+                estrutura de dados aos campos apresentados ao usuário.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>⚙️ Como os campos são gerados?</h2>
+              <p class="post-detail-text">
+                O Django analisa os tipos definidos no Model e cria campos de
+                formulário correspondentes. Um campo de texto, por exemplo, é
+                convertido em um campo de texto no formulário; campos de data,
+                e-mail e outros tipos também recebem representações
+                compatíveis.
+              </p>
+              <p class="post-detail-text">
+                Assim, características definidas no modelo, como limites e
+                propriedades dos campos, podem ser aproveitadas. O resultado é
+                menos duplicação e maior consistência entre os dados e a
+                interface.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🔗 Integração com View e Template</h2>
+              <p class="post-detail-text">
+                Depois de criado, o ModelForm é importado e instanciado na
+                View. A instância é enviada ao Template pelo contexto e
+                renderizada na página. O fluxo pode ser resumido em: Model →
+                ModelForm → View → Template.
+              </p>
+              <p class="post-detail-text">
+                Cada parte tem uma responsabilidade: o Model define os dados,
+                o ModelForm constrói os campos, a View coordena a requisição
+                e o Template apresenta o formulário.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🛡️ Atenção à seleção dos campos</h2>
+              <p class="post-detail-text">
+                É possível incluir todos os campos do modelo com
+                <code>fields = '__all__'</code>, mas essa escolha exige
+                cuidado. Em aplicações reais, é mais seguro declarar
+                explicitamente quais campos o usuário pode editar. Assim,
+                novos campos adicionados ao modelo não são expostos
+                automaticamente sem uma decisão consciente.
+              </p>
+              <p class="post-detail-text">
+                Também é possível utilizar <code>exclude</code> para indicar
+                quais campos devem ficar de fora. O importante é controlar as
+                informações que podem ser enviadas pelo usuário.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>✅ Conclusão</h2>
+              <p class="post-detail-text">
+                O ModelForm simplifica a criação de formulários integrados ao
+                banco de dados, reaproveitando a estrutura dos Models e
+                reduzindo código repetitivo. Com uma seleção criteriosa de
+                campos, ajuda a construir aplicações mais organizadas,
+                consistentes e seguras.
+              </p>
+
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_python_django.html"
+                  >Voltar para Postagens Python / Django</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/dAGUq4Ud"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
