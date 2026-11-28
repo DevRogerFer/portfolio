@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Salvando formulários no Django | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">
+            Salvando formulários no Django: do envio à persistência no banco de dados
+          </h1>
+          <p class="post-meta">Python | Django | Formulários</p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>
+                📝 Salvando formulários no Django: do envio à persistência no banco de dados
+              </h2>
+              <p class="post-detail-text">
+                Criar um formulário é apenas uma parte do processo. Em uma
+                aplicação Django, precisamos receber as informações, validar
+                os dados e armazená-los. É nesse fluxo que o ModelForm e seu
+                método <code>save()</code> fazem a diferença!
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🔄 1. Entendendo o fluxo</h2>
+              <p class="post-detail-text">
+                Quando o usuário acessa a página, uma requisição
+                <code>GET</code> apresenta um formulário vazio, pronto para
+                preenchimento.
+              </p>
+              <p class="post-detail-text">
+                Ao enviar os dados, o navegador realiza uma requisição
+                <code>POST</code>. A view recebe essas informações e cria uma
+                instância do ModelForm vinculada aos dados enviados. Assim, o
+                Django verifica se os valores correspondem às regras definidas
+                nos campos do formulário e no modelo.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>✅ 2. Validar antes de salvar é essencial</h2>
+              <p class="post-detail-text">
+                O método <code>is_valid()</code> executa as validações do
+                formulário. Em um ModelForm, esse processo também considera as
+                validações pertinentes ao modelo.
+              </p>
+              <p class="post-detail-text">
+                Se os dados forem inválidos, o formulário deve ser apresentado
+                novamente, preservando os valores enviados e exibindo os erros
+                para que o usuário possa corrigi-los.
+              </p>
+              <p class="post-detail-text">
+                Se tudo estiver correto, os dados tratados ficam disponíveis
+                em <code>cleaned_data</code> e podemos avançar para a gravação.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>💾 3. O poder do método save()</h2>
+              <p class="post-detail-text">
+                A vantagem do ModelForm aparece nesse momento: chamar
+                <code>save()</code> cria uma instância do modelo com os dados
+                validados e a salva no banco de dados. Não é necessário criar
+                manualmente o objeto e atribuir cada campo.
+              </p>
+              <p class="post-detail-text">
+                Por padrão, <code>save()</code> grava imediatamente. Também
+                pode atualizar um registro existente quando o formulário
+                recebe uma instância do modelo. Já com
+                <code>commit=False</code>, o objeto é preparado, mas não é
+                persistido até que seu método <code>save()</code> seja
+                chamado. Em formulários com relacionamentos ManyToMany, esse
+                cenário exige atenção ao <code>save_m2m()</code>.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🔁 4. Preparando um novo cadastro</h2>
+              <p class="post-detail-text">
+                Depois de salvar, criar uma nova instância vazia do formulário
+                limpa os campos e deixa a página pronta para outro cadastro.
+                Se a validação falhar, mantenha a instância vinculada para
+                que os erros apareçam ao usuário.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🚀 Boas práticas na prática</h2>
+              <ul class="post-detail-list">
+                <li>✅ Utilize POST para enviar dados que serão processados.</li>
+                <li>✅ Mantenha a proteção CSRF nos formulários.</li>
+                <li>✅ Execute is_valid() antes de salvar.</li>
+                <li>
+                  ✅ Defina explicitamente os campos permitidos no ModelForm,
+                  evitando expor automaticamente campos futuros do modelo.
+                </li>
+                <li>
+                  ✅ Após uma gravação bem-sucedida, considere redirecionar o
+                  usuário para evitar reenvios acidentais ao atualizar a página.
+                </li>
+              </ul>
+              <p class="post-detail-text">
+                📌 Em resumo: o ciclo é simples e poderoso — exibir, receber,
+                validar, salvar e preparar o próximo envio. Com ModelForm, o
+                Django conecta formulário, modelo e banco de dados, reduzindo
+                código repetitivo e tornando o desenvolvimento mais organizado.
+              </p>
+
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_python_django.html"
+                  >Voltar para Postagens Python / Django</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/ddbsZBkG"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
