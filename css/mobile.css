@@ -79,6 +79,29 @@
         font-size: 1rem;
     }
 
+    /* SERVIÇOS */
+    .services-intro {
+        margin-top: 15px;
+        font-size: 1rem;
+        padding: 0 15px;
+    }
+
+    .services-grid {
+        margin-top: 40px;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .service-card {
+        padding: 30px 20px;
+    }
+
+    .services-catalog-cta {
+        margin-left: 0;
+        margin-right: 0;
+        padding: 30px 20px;
+    }
+
     /* PROJETOS */
     .project-item {
         flex-direction: column;
@@ -264,7 +287,8 @@
 @media(max-width: 480px) {
 
     .skills-content,
-    .posts-content {
+    .posts-content,
+    .services-grid {
         grid-template-columns: 1fr;
     }
 
