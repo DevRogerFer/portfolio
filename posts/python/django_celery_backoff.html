@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Backoff no Django com Celery: mais resiliência para tarefas assíncronas | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">
+            Backoff no Django com Celery: mais resiliência para tarefas
+            assíncronas
+          </h1>
+          <p class="post-meta">Python | Django | Celery</p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>
+                🔁 Backoff no Django com Celery: mais resiliência para
+                tarefas assíncronas
+              </h2>
+              <p class="post-detail-text">
+                Em aplicações Django, tarefas que dependem de serviços
+                externos podem falhar por motivos temporários, como
+                instabilidade de rede, APIs indisponíveis ou limites de
+                requisições. O Celery permite reexecutá-las; o Backoff define
+                uma espera progressiva entre essas tentativas.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>⏱️ O que é Backoff?</h2>
+              <p class="post-detail-text">
+                É uma estratégia que aumenta o intervalo entre novas
+                tentativas. No Backoff exponencial, os tempos crescem em
+                sequência: 1, 2, 4, 8, 16 segundos, até o limite configurado.
+              </p>
+              <p class="post-detail-text">
+                Essa espera evita insistir repetidamente em um serviço
+                sobrecarregado ou indisponível, reduzindo a pressão sobre ele
+                e ajudando a distribuir a carga.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>⚙️ Como funciona com Django e Celery?</h2>
+              <p class="post-detail-text">
+                O Django envia a tarefa ao Celery, que a encaminha ao Broker
+                — como o Redis — para execução por um Worker em segundo
+                plano. Se ocorrer uma falha recuperável, a tarefa pode ser
+                reagendada sem bloquear a requisição HTTP original.
+              </p>
+              <p class="post-detail-text">Entre os recursos do Celery estão:</p>
+              <ul class="post-detail-list">
+                <li>
+                  🔹 <code>self.retry()</code>: solicita manualmente uma nova
+                  execução.
+                </li>
+                <li>
+                  🔹 <code>countdown</code>: define o tempo de espera em
+                  segundos.
+                </li>
+                <li>
+                  🔹 <code>self.request.retries</code>: informa quantas
+                  tentativas já ocorreram.
+                </li>
+                <li>
+                  🔹 <code>max_retries</code>: limita as novas tentativas.
+                </li>
+                <li>
+                  🔹 <code>autoretry_for</code>: automatiza retries para
+                  exceções específicas.
+                </li>
+                <li>
+                  🔹 <code>retry_backoff</code>: habilita o intervalo
+                  exponencial no retry automático.
+                </li>
+                <li>
+                  🔹 <code>retry_backoff_max</code>: define o limite máximo de
+                  espera.
+                </li>
+                <li>
+                  🔹 <code>retry_jitter</code>: adiciona aleatoriedade ao
+                  intervalo, evitando que muitas tarefas retornem ao mesmo
+                  tempo.
+                </li>
+              </ul>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>📈 Retry manual ou automático?</h2>
+              <p class="post-detail-text">
+                No modo manual, o desenvolvedor usa <code>self.retry()</code>
+                e define o <code>countdown</code>. No automático, combina
+                <code>autoretry_for</code> com <code>retry_backoff</code>
+                para que exceções selecionadas provoquem novas tentativas com
+                espera progressiva.
+              </p>
+              <p class="post-detail-text">
+                Importante: Backoff não significa repetir para sempre.
+                Configure limites e escolha apenas falhas potencialmente
+                temporárias. Erros permanentes, como dados inválidos, não
+                serão corrigidos por novas tentativas.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🔍 Monitoramento e boas práticas</h2>
+              <p class="post-detail-text">
+                Com o Flower, é possível acompanhar o estado das tarefas, a
+                quantidade de retries, o Worker responsável e a previsão da
+                próxima execução (ETA).
+              </p>
+              <p class="post-detail-text">
+                Projete também tarefas idempotentes: sua repetição não deve
+                gerar efeitos duplicados. Esse cuidado é essencial em
+                pagamentos, envio de mensagens e integrações com APIs.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🚀 Conclusão</h2>
+              <p class="post-detail-text">
+                Backoff torna o processamento assíncrono mais controlado e
+                resiliente. Com Django, Celery e Redis, sua aplicação pode
+                lidar melhor com falhas temporárias, evitar sobrecarga em
+                serviços externos e preservar a experiência do usuário.
+              </p>
+
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_python_django.html"
+                  >Voltar para Postagens Python / Django</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/deBtk5SY"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
