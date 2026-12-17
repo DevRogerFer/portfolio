@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Redis no Heroku: leve o processamento assíncrono para a nuvem! | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">
+            Redis no Heroku: leve o processamento assíncrono para a nuvem!
+          </h1>
+          <p class="post-meta">Python | Django | Celery e Redis</p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>
+                🚀 Redis no Heroku: leve o processamento assíncrono para a
+                nuvem!
+              </h2>
+              <p class="post-detail-text">
+                Em aplicações Django com Celery, o Redis pode atuar como
+                broker: recebe e mantém tarefas em uma fila até que os
+                workers estejam disponíveis para executá-las. Mas como levar
+                essa arquitetura do ambiente local para a nuvem?
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>☁️ Redis hospedado no Heroku</h2>
+              <p class="post-detail-text">
+                O Heroku oferece o Key-Value Store (KVS), serviço gerenciado
+                de armazenamento em memória compatível com clientes Redis e
+                Valkey. Assim, a aplicação pode utilizar um Redis hospedado e
+                administrado pela plataforma, sem precisar manter essa
+                instância no próprio servidor.
+              </p>
+              <p class="post-detail-text">
+                A integração com Django e Celery utiliza uma URI de conexão
+                fornecida pelo serviço. Ela reúne informações como host,
+                porta e credenciais. No Heroku, essa configuração chega por
+                variável de ambiente, normalmente <code>REDIS_URL</code>.
+                Leia-a em tempo de execução: a URI pode mudar.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🔄 Como funciona?</h2>
+              <ul class="post-detail-list">
+                <li>
+                  1️⃣ O Django recebe a requisição e identifica uma operação
+                  que pode ocorrer em segundo plano.
+                </li>
+                <li>
+                  2️⃣ O Celery envia a tarefa ao Redis hospedado, que atua
+                  como broker.
+                </li>
+                <li>
+                  3️⃣ Um worker do Celery consome a fila e executa o
+                  processamento.
+                </li>
+                <li>
+                  4️⃣ Quando configurado, um Result Backend armazena o
+                  estado e o resultado para consulta posterior.
+                </li>
+              </ul>
+              <p class="post-detail-text">
+                Dessa forma, operações demoradas — como envio de e-mails,
+                geração de relatórios e processamento de arquivos — não
+                precisam bloquear a requisição do usuário.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🔐 Configuração e segurança</h2>
+              <p class="post-detail-text">
+                Atenção: o Heroku Key-Value Store exige conexões TLS.
+                Portanto, o cliente Redis deve estar configurado para
+                utilizar criptografia e considerar as particularidades dos
+                certificados do serviço.
+              </p>
+              <p class="post-detail-text">
+                Também é essencial não expor senhas ou URIs no
+                código-fonte. Armazene as credenciais em variáveis de
+                ambiente, proteja-as e monitore o consumo, os limites e os
+                recursos do plano contratado.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>💡 Ainda existe opção gratuita?</h2>
+              <p class="post-detail-text">
+                Não confunda materiais antigos que mencionam planos
+                gratuitos com a oferta atual. Os preços e recursos do Heroku
+                Key-Value Store podem mudar; verifique as condições vigentes
+                antes de contratar. E lembre-se: utilizar um broker remoto
+                não elimina a necessidade de manter os workers ativos para
+                processar as tarefas.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🎯 Conclusão</h2>
+              <p class="post-detail-text">
+                Django, Celery e Redis hospedado no Heroku formam uma
+                arquitetura que separa o processamento pesado das
+                requisições web e permite utilizar um serviço gerenciado na
+                nuvem. Mais do que substituir o Redis local, essa abordagem
+                ajuda a estruturar aplicações preparadas para executar
+                tarefas assíncronas, desde que configuração, segurança e
+                capacidade da infraestrutura sejam tratadas corretamente.
+              </p>
+
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_python_django.html"
+                  >Voltar para Postagens Python / Django</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/dN7K_JEB"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
