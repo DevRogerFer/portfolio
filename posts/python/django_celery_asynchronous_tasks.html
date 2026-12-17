@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Tarefas assíncronas com Django, Celery e Redis | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">
+            Tarefas assíncronas com Django, Celery e Redis
+          </h1>
+          <p class="post-meta">Python | Django | Celery</p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>🚀 Tarefas assíncronas com Django, Celery e Redis</h2>
+              <p class="post-detail-text">
+                Em aplicações web, operações demoradas — como envio de
+                e-mails, processamento de arquivos e geração de relatórios —
+                podem prolongar uma requisição HTTP e fazer o usuário
+                esperar. Para evitar esse bloqueio, é possível delegar essas
+                atividades ao Celery, executando-as em segundo plano.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🧩 Como funciona?</h2>
+              <p class="post-detail-text">
+                A integração utiliza componentes com responsabilidades
+                distintas:
+              </p>
+              <ul class="post-detail-list">
+                <li>
+                  🔹 Django recebe as requisições e identifica o trabalho que
+                  pode ser delegado.
+                </li>
+                <li>🔹 Celery organiza e encaminha as tarefas.</li>
+                <li>
+                  🔹 Redis atua como Broker, mantendo as mensagens em uma
+                  fila.
+                </li>
+                <li>
+                  🔹 Workers consomem a fila e executam o processamento de
+                  forma independente.
+                </li>
+              </ul>
+              <p class="post-detail-text">
+                Assim, a aplicação pode responder ao usuário sem aguardar a
+                conclusão de uma tarefa demorada.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🔧 Como organizar a integração?</h2>
+              <p class="post-detail-text">
+                O arquivo <code>celery.py</code> inicializa a aplicação
+                Celery e carrega as configurações do Django por meio de
+                <code>config_from_object()</code>, utilizando o namespace
+                <code>CELERY</code>. Já <code>autodiscover_tasks()</code>
+                localiza automaticamente os módulos <code>tasks.py</code>
+                das aplicações instaladas.
+              </p>
+              <p class="post-detail-text">
+                As tarefas podem ser definidas nesses módulos com o
+                decorador <code>@shared_task</code> e encaminhadas ao Broker
+                com <code>delay()</code>. Essa separação mantém a lógica de
+                processamento fora das views e facilita a manutenção do
+                projeto.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🔄 E se ocorrer uma falha?</h2>
+              <p class="post-detail-text">
+                O Celery oferece mecanismos de Retry para repetir tarefas que
+                falharam por erros recuperáveis. É possível definir quais
+                exceções provocam novas tentativas, o limite de retries e o
+                intervalo de espera.
+              </p>
+              <p class="post-detail-text">
+                Com o Exponential Backoff, o tempo entre as tentativas
+                aumenta progressivamente — por exemplo, 1, 2, 4 e 8 segundos.
+                O jitter pode acrescentar variação aos intervalos, evitando
+                que muitas tarefas sejam retomadas simultaneamente.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>💡 Atenção às transações do banco</h2>
+              <p class="post-detail-text">
+                Quando uma tarefa depende de dados recém-criados ou
+                atualizados, ela deve ser enviada somente depois da
+                confirmação da transação. O Celery oferece
+                <code>delay_on_commit()</code> para agendar o envio após o
+                commit, evitando que o Worker consulte dados ainda não
+                persistidos.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>📊 Monitoramento com Flower</h2>
+              <p class="post-detail-text">
+                O Flower disponibiliza uma interface web para acompanhar
+                Workers e tarefas, visualizar estados como
+                <code>STARTED</code>, <code>RETRY</code>, <code>SUCCESS</code>
+                e <code>FAILURE</code> e investigar falhas durante a
+                execução.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>✨ Conclusão</h2>
+              <p class="post-detail-text">
+                A combinação de Django, Celery e Redis permite separar as
+                requisições web dos processamentos demorados, melhorando a
+                capacidade de resposta e oferecendo uma arquitetura mais
+                organizada e escalável. Com Retry, Backoff e Flower, também
+                é possível fortalecer a recuperação de falhas e a
+                observabilidade do processamento.
+              </p>
+
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_python_django.html"
+                  >Voltar para Postagens Python / Django</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/dYRjrVF7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
