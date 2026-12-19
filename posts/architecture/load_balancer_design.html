@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Design do Load Balancer | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">Design do Load Balancer</h1>
+          <p class="post-meta">
+            Arquitetura de Software | Load Balancer | Alta Disponibilidade
+          </p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>
+                ⚖️ Design do Load Balancer: distribuir requisições é só o
+                começo!
+              </h2>
+              <p class="post-detail-text">
+                Um Load Balancer parece resolver o problema de uma aplicação
+                em crescimento: em vez de depender de um único servidor, as
+                requisições passam a ser distribuídas entre várias
+                instâncias. Mas será que isso resolve tudo?
+              </p>
+              <p class="post-detail-text">
+                A resposta é não. Toda decisão arquitetural traz custos e
+                trade-offs.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🧠 Estado da aplicação: Stateless ou Sticky Session?</h2>
+              <p class="post-detail-text">
+                Em uma arquitetura Stateless, as sessões ficam fora das
+                instâncias, em recursos como Redis ou banco de dados. Assim,
+                qualquer servidor pode atender às requisições. Isso
+                flexibiliza a distribuição, mas aumenta a complexidade
+                operacional.
+              </p>
+              <p class="post-detail-text">
+                Já as Sticky Sessions mantêm o usuário associado à mesma
+                instância. Isso facilita o gerenciamento de sessões locais,
+                porém pode desequilibrar a carga e reduzir a flexibilidade.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🛡️ Alta disponibilidade e SPOF</h2>
+              <p class="post-detail-text">
+                O balanceador também pode se tornar um Single Point of
+                Failure (SPOF). Se ele cair, todo o acesso à aplicação pode
+                ser comprometido.
+              </p>
+              <p class="post-detail-text">
+                Para reduzir esse risco, existem estratégias como
+                Active-Active, com múltiplas instâncias operando
+                simultaneamente, Active-Passive, com uma instância de
+                reserva, e DNS Failover. Redundância, porém, eleva custos e
+                complexidade.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🔀 Algoritmos de roteamento</h2>
+              <p class="post-detail-text">
+                A escolha do algoritmo influencia diretamente a distribuição:
+              </p>
+              <ul class="post-detail-list">
+                <li>🔹 Round Robin: alterna requisições entre servidores.</li>
+                <li>
+                  🔹 Least Connections: prioriza a instância com menos
+                  conexões ativas.
+                </li>
+                <li>
+                  🔹 IP Hash: utiliza o IP do cliente para determinar o
+                  destino.
+                </li>
+              </ul>
+              <p class="post-detail-text">
+                A escolha depende do tráfego e da aplicação.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🩺 Health Checks, deploy e observabilidade</h2>
+              <p class="post-detail-text">
+                Health Checks identificam instâncias indisponíveis e ajudam a
+                evitar que recebam novas requisições.
+              </p>
+              <p class="post-detail-text">
+                Outros pontos também merecem atenção:
+              </p>
+              <ul class="post-detail-list">
+                <li>
+                  🔹 Hop extra: o balanceador adiciona um salto de rede e
+                  pode aumentar a latência.
+                </li>
+                <li>
+                  🔹 TLS Termination: transfere ao balanceador o
+                  processamento de criptografia e descriptografia.
+                </li>
+                <li>
+                  🔹 Trace ID: permite correlacionar logs e acompanhar
+                  requisições entre instâncias.
+                </li>
+                <li>🔹 Rolling Deploy: atualiza servidores gradualmente.</li>
+                <li>
+                  🔹 Connection Draining: permite concluir conexões ativas
+                  antes de remover uma instância.
+                </li>
+                <li>
+                  🔹 Over-provisioning: mantém capacidade extra, mas pode
+                  elevar os custos.
+                </li>
+              </ul>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>💡 Conclusão</h2>
+              <p class="post-detail-text">
+                Projetar um Load Balancer não é apenas escolher um algoritmo
+                ou adicionar um componente. É equilibrar disponibilidade,
+                desempenho, segurança, observabilidade e custo.
+              </p>
+              <p class="post-detail-text">
+                Na Arquitetura de Software, não existe solução sem
+                trade-offs. O papel do arquiteto é compreender os impactos,
+                comparar alternativas e justificar cada decisão.
+              </p>
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_architecture.html"
+                  >Voltar para Postagens Arquitetura de Software</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/dei5MjDB"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
