@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title desc">
+  <title id="title">Arquitetura de Software</title>
+  <desc id="desc">Diagrama compacto em camadas, com cliente, API, serviços e banco de dados conectados.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#172033"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+
+  <!-- Conexões entre as camadas -->
+  <g fill="none" stroke="#61dafb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 34v9M64 61v8M64 77v8M64 94v7"/>
+    <path d="M64 65H37V78M64 65h27V78" opacity=".9"/>
+    <path d="M37 91v5h27M91 91v5H64" opacity=".9"/>
+  </g>
+  <g fill="#61dafb">
+    <circle cx="64" cy="39" r="2.5"/>
+    <circle cx="64" cy="65" r="2.5"/>
+    <circle cx="37" cy="78" r="2.5"/>
+    <circle cx="91" cy="78" r="2.5"/>
+  </g>
+
+  <!-- Camada de apresentação / cliente -->
+  <g>
+    <rect x="45" y="15" width="38" height="20" rx="5" fill="url(#panel)" stroke="#61dafb" stroke-width="2.5"/>
+    <path d="M51 21h26M51 26h17" stroke="#e5f7ff" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+  </g>
+
+  <!-- API / orquestração -->
+  <g>
+    <rect x="48" y="43" width="32" height="18" rx="5" fill="#123047" stroke="#61dafb" stroke-width="2.5"/>
+    <path d="M56 52h16M64 48v8" stroke="#e5f7ff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Serviços / componentes -->
+  <g fill="url(#panel)" stroke="#61dafb" stroke-width="2.5">
+    <rect x="23" y="78" width="28" height="18" rx="4"/>
+    <rect x="77" y="78" width="28" height="18" rx="4"/>
+  </g>
+  <g fill="none" stroke="#e5f7ff" stroke-width="2" stroke-linecap="round">
+    <path d="M30 84h14M30 89h9M84 84h14M84 89h9"/>
+  </g>
+
+  <!-- Persistência / banco de dados -->
+  <g>
+    <path d="M48 103c0-3 7-5 16-5s16 2 16 5v10c0 3-7 5-16 5s-16-2-16-5z" fill="#123047" stroke="#61dafb" stroke-width="2.5"/>
+    <path d="M48 103c0 3 7 5 16 5s16-2 16-5M48 108c0 3 7 5 16 5s16-2 16-5" fill="none" stroke="#61dafb" stroke-width="2"/>
+  </g>
+</svg>
