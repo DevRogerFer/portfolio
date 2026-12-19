@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Escalabilidade e Load Balancer | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">Escalabilidade e Load Balancer</h1>
+          <p class="post-meta">
+            Arquitetura de Software | Escalabilidade | Load Balancer
+          </p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>
+                🚀 Escalabilidade e Load Balancer: como preparar sua
+                aplicação para crescer?
+              </h2>
+              <p class="post-detail-text">
+                Uma aplicação pode começar com uma instância de backend. Com
+                o aumento dos acessos, CPU e memória ficam sobrecarregadas, a
+                latência cresce e requisições aguardam em filas. A própria
+                aplicação pode se tornar o próximo gargalo.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>📈 Scale Up x Scale Out</h2>
+              <p class="post-detail-text">
+                A escalabilidade vertical (Scale Up) aumenta os recursos de
+                uma máquina, como CPU e memória. É simples, mas limitada pelo
+                hardware e pelo custo.
+              </p>
+              <p class="post-detail-text">
+                A escalabilidade horizontal (Scale Out) adiciona instâncias
+                da aplicação. Assim, vários servidores trabalham em conjunto,
+                ampliando a capacidade e permitindo redundância.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>⚖️ Onde entra o Load Balancer?</h2>
+              <p class="post-detail-text">
+                Com várias instâncias, quem decide para qual servidor cada
+                requisição será encaminhada?
+              </p>
+              <p class="post-detail-text">
+                O Load Balancer (balanceador de carga) fica à frente delas e
+                distribui as requisições. Diferentemente do DNS Round Robin,
+                pode decidir em tempo real considerando a saúde das
+                instâncias.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🔀 Estratégias de distribuição</h2>
+              <ul class="post-detail-list">
+                <li>Round Robin: distribui requisições sequencialmente.</li>
+                <li>
+                  • Weighted Round Robin: direciona mais tráfego às
+                  instâncias de maior capacidade.
+                </li>
+                <li>
+                  • Least Connections: prioriza o servidor com menos conexões
+                  ativas.
+                </li>
+                <li>
+                  • Least Response Time: considera o tempo de resposta e as
+                  requisições em andamento.
+                </li>
+                <li>
+                  • IP Hash: usa o IP do cliente para manter afinidade com
+                  uma instância.
+                </li>
+              </ul>
+              <p class="post-detail-text">
+                A escolha depende das requisições, da capacidade dos
+                servidores e da persistência de sessão.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🩺 Disponibilidade também importa</h2>
+              <p class="post-detail-text">
+                O balanceador precisa verificar a saúde das instâncias. Com
+                health checks, servidores indisponíveis deixam de receber
+                novas requisições.
+              </p>
+              <p class="post-detail-text">
+                Na camada 4 (transporte), o balanceamento considera
+                informações de conexão. Na camada 7 (aplicação), pode
+                analisar dados da requisição, como host e caminho, para
+                aplicar regras de roteamento.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>⚠️ Escalar exige planejamento</h2>
+              <p class="post-detail-text">
+                Adicionar servidores não resolve tudo. Considere sessões,
+                estado da aplicação, conexões com o banco, rede e pontos
+                únicos de falha. O próprio balanceador precisa de redundância
+                para não se tornar o novo gargalo.
+              </p>
+              <p class="post-detail-text">
+                Com métricas e autoscaling, instâncias podem ser adicionadas
+                ou removidas conforme a demanda, equilibrando capacidade e
+                custos.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>💡 Conclusão</h2>
+              <p class="post-detail-text">
+                Escalabilidade é uma decisão arquitetural, não apenas uma
+                compra de infraestrutura. O Load Balancer distribui
+                requisições, melhora o uso dos recursos e contribui para a
+                disponibilidade. Mas os resultados dependem de monitoramento,
+                dimensionamento e escolhas adequadas à carga real.
+              </p>
+              <p class="post-detail-text">
+                Projetar para crescer é preparar o sistema para atender mais
+                usuários sem transformar o sucesso da aplicação em um
+                problema de desempenho.
+              </p>
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_architecture.html"
+                  >Voltar para Postagens Arquitetura de Software</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/dAgCZagy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
