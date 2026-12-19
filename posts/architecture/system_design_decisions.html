@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>System Design: Decisões que Importam | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">System Design: Decisões que Importam</h1>
+          <p class="post-meta">
+            Arquitetura de Software | System Design | Tomada de Decisão
+          </p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>🏗️ System Design: Decisões que Importam</h2>
+              <p class="post-detail-text">
+                Projetar software vai muito além de escrever código. É
+                preciso compreender como os componentes se conectam, como os
+                dados circulam e como o sistema se comportará quando a
+                demanda crescer.
+              </p>
+              <p class="post-detail-text">
+                É nesse cenário que entra o System Design: o processo de
+                transformar necessidades do negócio em decisões
+                arquiteturais consistentes.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🧠 Do código para a visão sistêmica</h2>
+              <p class="post-detail-text">
+                Em vez de perguntar apenas como implementar uma
+                funcionalidade, precisamos questionar:
+              </p>
+              <ul class="post-detail-list">
+                <li>Como o sistema vai crescer?</li>
+                <li>Onde estão os possíveis gargalos?</li>
+                <li>Como os componentes irão se comunicar?</li>
+                <li>O que acontece quando um servidor falha?</li>
+                <li>Como garantir desempenho e disponibilidade?</li>
+              </ul>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>⚙️ O que uma boa arquitetura considera?</h2>
+              <ul class="post-detail-list">
+                <li>
+                  🔹 Escalabilidade: acompanhar o crescimento de usuários e
+                  requisições.
+                </li>
+                <li>
+                  🔹 Disponibilidade: manter o serviço acessível mesmo diante
+                  de falhas.
+                </li>
+                <li>🔹 Performance: responder dentro dos tempos esperados.</li>
+                <li>
+                  🔹 Confiabilidade: continuar funcionando corretamente em
+                  situações adversas.
+                </li>
+                <li>🔹 Segurança: proteger dados, acessos e operações.</li>
+                <li>
+                  🔹 Interoperabilidade: permitir a comunicação e integração
+                  entre diferentes sistemas.
+                </li>
+              </ul>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🧩 Componentes e escolhas</h2>
+              <p class="post-detail-text">
+                Load Balancers, API Gateways, bancos de dados, caches, filas
+                e serviços são blocos comuns em arquiteturas modernas. Mas a
+                escolha entre comunicação síncrona ou assíncrona, monólito ou
+                microsserviços, SQL ou NoSQL exige avaliar contexto, custos e
+                benefícios.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>📊 Requisitos e métricas orientam decisões</h2>
+              <p class="post-detail-text">
+                Requisitos funcionais definem o que o sistema deve fazer. Os
+                não funcionais estabelecem como ele deve executar essas
+                funções: com que desempenho, disponibilidade, segurança e
+                capacidade de crescimento.
+              </p>
+              <p class="post-detail-text">
+                Essas características precisam ser mensuráveis. Monitorar
+                latência, throughput, erros e utilização de recursos ajuda a
+                localizar gargalos e substituir opiniões por evidências.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🚀 Comece simples. Evolua com propósito.</h2>
+              <p class="post-detail-text">
+                Nem todo projeto precisa nascer com microsserviços ou
+                infraestrutura distribuída. Um monólito pode ser a melhor
+                escolha inicial. A arquitetura deve evoluir quando requisitos
+                e métricas demonstrarem essa necessidade.
+              </p>
+              <p class="post-detail-text">
+                System Design não é criar a arquitetura mais complexa. É
+                tomar decisões conscientes para resolver o problema certo,
+                equilibrando desempenho, disponibilidade, consistência, custo
+                e complexidade.
+              </p>
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_architecture.html"
+                  >Voltar para Postagens Arquitetura de Software</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/dCq5e-d6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
