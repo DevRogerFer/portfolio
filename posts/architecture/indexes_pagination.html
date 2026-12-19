@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Índices e Paginação na Prática | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">Índices e Paginação na Prática</h1>
+          <p class="post-meta">
+            Arquitetura de Software | Banco de Dados | Performance
+          </p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>
+                🚀 Índices e Paginação na Prática: como otimizar consultas e
+                melhorar a performance de uma API
+              </h2>
+              <p class="post-detail-text">
+                Em sistemas que crescem, não basta desenvolver consultas que
+                funcionam: é preciso garantir que elas continuem rápidas mesmo
+                com milhões de registros e muitos usuários simultâneos.
+              </p>
+              <p class="post-detail-text">
+                Na arquitetura de software, a otimização do banco de dados é uma
+                das primeiras etapas para melhorar a escalabilidade de uma
+                aplicação.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🔎 Índices: encontre dados sem percorrer tudo</h2>
+              <p class="post-detail-text">
+                Sem índices, o banco pode precisar realizar um Full Table Scan,
+                percorrendo milhões de registros para localizar informações.
+              </p>
+              <p class="post-detail-text">
+                Os índices B-tree permitem navegar diretamente pela estrutura
+                ordenada, reduzindo significativamente o custo das consultas.
+              </p>
+              <p class="post-detail-text">
+                Mas atenção: nem toda pesquisa consegue aproveitar um índice
+                B-tree. Consultas com curingas no início do termo, como
+                <code>%produto%</code>, exigem estratégias específicas.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>📄 Paginação: entregue somente o necessário</h2>
+              <p class="post-detail-text">
+                Mesmo com índices, retornar milhares de registros em uma única
+                requisição pode comprometer o desempenho da API.
+              </p>
+              <p class="post-detail-text">
+                A paginação resolve esse problema dividindo os resultados em
+                partes menores, utilizando mecanismos como <code>LIMIT</code> e
+                <code>OFFSET</code>.
+              </p>
+              <p class="post-detail-text">
+                Além de reduzir o volume transferido, diminui o trabalho de
+                serialização e melhora o tempo de resposta.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>📊 Resultados: índice + paginação</h2>
+              <p class="post-detail-text">
+                Em testes com 10 milhões de produtos e 50 usuários simultâneos,
+                a evolução foi expressiva:
+              </p>
+              <ul class="post-detail-list">
+                <li>
+                  Sem índice: cerca de 12 requisições/s e P95 de 4,8 segundos.
+                </li>
+                <li>
+                  Com índice: 61 requisições/s e P95 de 917 ms na busca por
+                  categoria.
+                </li>
+                <li>
+                  Com índice + paginação: quase 2.960 requisições/s e P95 de 26
+                  ms.
+                </li>
+              </ul>
+              <p class="post-detail-text">
+                Na busca por nome, o índice elevou a vazão de aproximadamente 11
+                para 26 mil requisições/s.
+              </p>
+              <p class="post-detail-text">
+                Índice e paginação resolvem problemas diferentes: o primeiro
+                reduz o custo de localizar registros; a segunda, o custo de
+                transferir grandes volumes.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>⚙️ Boas práticas</h2>
+              <ul class="post-detail-list">
+                <li>
+                  Use <code>EXPLAIN</code> para analisar o plano de execução e
+                  identificar varreduras completas.
+                </li>
+                <li>
+                  Crie índices com base nos filtros e padrões reais de consulta.
+                </li>
+                <li>
+                  Use <code>ORDER BY</code> com ordenação única para manter a
+                  estabilidade entre páginas.
+                </li>
+                <li>
+                  Consulte um registro extra para detectar a próxima página sem
+                  executar um <code>COUNT(*)</code> adicional.
+                </li>
+                <li>
+                  Avalie paginação por cursor em grandes deslocamentos:
+                  <code>OFFSET</code> elevado também pode ser custoso.
+                </li>
+              </ul>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🎯 Conclusão</h2>
+              <p class="post-detail-text">
+                Performance não depende apenas de adicionar servidores ou migrar
+                para microsserviços. Muitas vezes, a evolução começa com
+                decisões bem fundamentadas no banco de dados.
+              </p>
+              <p class="post-detail-text">
+                Em System Design, medir, identificar gargalos e aplicar a
+                solução adequada faz toda a diferença.
+              </p>
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_architecture.html"
+                  >Voltar para Postagens Arquitetura de Software</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/dR_dsvTZ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
