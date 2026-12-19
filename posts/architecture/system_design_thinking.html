@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>System Design: pensar no sistema antes do código | Dev Roger Fer</title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">
+            System Design: pensar no sistema antes do código
+          </h1>
+          <p class="post-meta">
+            Arquitetura de Software | System Design | Backend
+          </p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>🏗️ System Design: pensar no sistema antes do código</h2>
+              <p class="post-detail-text">
+                System Design define como os componentes se organizam,
+                comunicam, armazenam dados e reagem ao crescimento da demanda
+                e a falhas.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🧠 Do código à arquitetura</h2>
+              <p class="post-detail-text">
+                É estruturar componentes para atender aos usuários e ao
+                negócio. A pergunta deixa de ser apenas “como implementar?” e
+                passa a ser: “qual solução resolve melhor o problema e suas
+                restrições?”
+              </p>
+              <p class="post-detail-text">
+                O planejamento começa pelos requisitos:
+              </p>
+              <ul class="post-detail-list">
+                <li>• Funcionais: o que o sistema precisa fazer.</li>
+                <li>• Não funcionais: como ele deve se comportar.</li>
+              </ul>
+              <p class="post-detail-text">
+                Entre os atributos não funcionais estão:
+              </p>
+              <ul class="post-detail-list">
+                <li>⚡ Desempenho: tempo de resposta e capacidade sob carga.</li>
+                <li>☁️ Disponibilidade: manter o serviço acessível.</li>
+                <li>🔐 Segurança: proteger dados e controlar acessos.</li>
+                <li>🔗 Integração: permitir comunicação com outros sistemas.</li>
+              </ul>
+              <p class="post-detail-text">
+                Os critérios devem ser claros e mensuráveis. “Ser rápido” não
+                basta: é preciso definir expectativas e como verificá-las.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🧱 Blocos de uma arquitetura</h2>
+              <ul class="post-detail-list">
+                <li>Compute: aplicações, APIs e workers.</li>
+                <li>• Storage: bancos de dados, caches e filas.</li>
+                <li>• Network: DNS, balanceadores, API Gateways e CDN.</li>
+                <li>• Messaging: filas, eventos, streams e Pub/Sub.</li>
+              </ul>
+              <p class="post-detail-text">
+                Chamadas síncronas (REST e gRPC) oferecem resposta direta, mas
+                criam dependência. Filas e eventos promovem comunicação
+                assíncrona e desacoplamento, com maior complexidade
+                operacional.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>📈 Escalabilidade, resiliência e trade-offs</h2>
+              <p class="post-detail-text">
+                A escala vertical amplia os recursos de uma máquina; a
+                horizontal adiciona instâncias para distribuir o trabalho.
+                Balanceamento de carga, cache, replicação e particionamento
+                ajudam a enfrentar gargalos quando necessários.
+              </p>
+              <p class="post-detail-text">
+                Em sistemas distribuídos, falhas de rede e indisponibilidade
+                de dependências são possibilidades reais. Redundância,
+                timeouts, retentativas, idempotência e Circuit Breaker ajudam
+                a limitar impactos. Logs, métricas e tracing permitem
+                observar o sistema e investigar problemas.
+              </p>
+              <p class="post-detail-text">
+                Toda decisão envolve trade-offs: latência versus throughput,
+                consistência versus disponibilidade, acoplamento versus
+                autonomia. Não existe arquitetura perfeita: a escolha depende
+                do contexto.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🚀 Comece simples. Evolua com intenção.</h2>
+              <p class="post-detail-text">
+                Nem todo projeto precisa nascer com microsserviços ou filas
+                distribuídas. Começar simples e introduzir complexidade
+                quando os requisitos exigirem evita custos desnecessários.
+              </p>
+              <p class="post-detail-text">
+                System Design é entender o problema, esclarecer requisitos,
+                selecionar componentes e justificar decisões. Mais do que
+                acumular tecnologias, é construir sistemas que evoluem,
+                escalam e permanecem confiáveis.
+              </p>
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_architecture.html"
+                  >Voltar para Postagens Arquitetura de Software</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/d57AR88c"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
