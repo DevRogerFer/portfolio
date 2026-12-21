@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>
+      Load Balancer com Nginx: da arquitetura à implementação | Dev Roger Fer
+    </title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">
+            Load Balancer com Nginx: da arquitetura à implementação
+          </h1>
+          <p class="post-meta">
+            Arquitetura de Software | Load Balancer | Nginx
+          </p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>🚀 Load Balancer com Nginx: da arquitetura à implementação</h2>
+              <p class="post-detail-text">
+                À medida que uma aplicação cresce, uma única instância pode virar gargalo: aumentam as conexões, o tempo de resposta e o risco de indisponibilidade. Uma solução é distribuir as requisições entre várias instâncias com um Load Balancer.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>⚖️ Por que utilizar o Nginx?</h2>
+              <p class="post-detail-text">
+                O Nginx atua como proxy reverso e balanceador HTTP. Recebe as requisições dos clientes e as encaminha para um grupo de servidores, chamado upstream. Assim, centraliza o ponto de entrada e distribui o tráfego entre as instâncias.
+              </p>
+              <p class="post-detail-text">
+                Essa arquitetura favorece a escalabilidade horizontal: novas instâncias podem ser adicionadas conforme a demanda, ampliando a capacidade de processamento.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🔀 Como distribuir o tráfego?</h2>
+              <p class="post-detail-text">
+                O Nginx oferece diferentes estratégias:
+              </p>
+              <ul class="post-detail-list">
+                <li>🔹 Round Robin: método padrão; alterna requisições entre servidores, considerando os pesos configurados.</li>
+                <li>🔹 Weighted Round Robin: direciona proporcionalmente mais tráfego às instâncias com maior peso.</li>
+                <li>🔹 Least Connections: prioriza o servidor com menos conexões ativas.</li>
+                <li>🔹 IP Hash: usa o IP do cliente para manter afinidade com uma instância, enquanto ela estiver disponível.</li>
+              </ul>
+              <p class="post-detail-text">
+                A escolha depende do perfil de tráfego, da capacidade dos servidores e da necessidade de persistência de sessão.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🩺 Saúde e continuidade</h2>
+              <p class="post-detail-text">
+                No Nginx Open Source, verificações passivas observam o resultado das requisições e podem evitar temporariamente servidores com falhas. O Nginx Plus também oferece verificações ativas, que testam periodicamente a disponibilidade dos backends.
+              </p>
+              <p class="post-detail-text">
+                A terminação TLS centraliza o processamento da conexão criptografada. A retirada gradual de instâncias durante atualizações ajuda a reduzir interrupções.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🐳 Da teoria à prática</h2>
+              <p class="post-detail-text">
+                Uma arquitetura pode combinar Nginx, Docker Compose, múltiplas instâncias da aplicação e PostgreSQL. O balanceador recebe o tráfego e encaminha cada solicitação para um servidor do grupo upstream.
+              </p>
+              <p class="post-detail-text">
+                Um endpoint que identifica a instância responsável permite observar a distribuição. Testes com curl ou Thunder Client ajudam a validar o comportamento e comparar algoritmos. Após alterar as configurações, é possível recarregar o Nginx sem reconstruir todo o ambiente.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>💡 Conclusão</h2>
+              <p class="post-detail-text">
+                O Nginx reúne múltiplas instâncias sob um único ponto de entrada. Porém, o balanceador sozinho não garante alta disponibilidade: é preciso monitorar os backends, evitar pontos únicos de falha, dimensionar recursos e acompanhar métricas.
+              </p>
+              <p class="post-detail-text">
+                Escalar é combinar distribuição inteligente, tolerância a falhas e operação contínua, escolhendo cada mecanismo conforme as necessidades da aplicação.
+              </p>
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_architecture.html"
+                  >Voltar para Postagens Arquitetura de Software</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/dfx9-BCN"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
