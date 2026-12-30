@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <title>
+      Banco de Dados Gerenciado com Amazon RDS PostgreSQL | Dev Roger Fer
+    </title>
+    <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg?v=1" />
+    <link
+      rel="alternate icon"
+      type="image/svg+xml"
+      href="../../images/favicon.svg?v=1"
+    />
+    <link rel="apple-touch-icon" href="../../images/favicon.svg?v=1" />
+    <script
+      src="https://kit.fontawesome.com/6394f12341.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <nav class="navbar-container">
+      <ul>
+        <li class="active">
+          <a href="../../index.html#home-section">Início</a>
+        </li>
+        <li><a href="../../index.html#about-me-section">Sobre</a></li>
+        <li><a href="../../index.html#skills-section">Habilidades</a></li>
+        <li><a href="../../index.html#projects-section">Projetos</a></li>
+        <li><a href="../../index.html#posts-section">Postagens</a></li>
+        <li><a href="../../index.html#contact-section">Contato</a></li>
+      </ul>
+    </nav>
+
+    <main class="post-page-main">
+      <div class="section-container" id="posts-section">
+        <div class="section-content">
+          <h1 class="section-title">
+            Banco de Dados Gerenciado com Amazon RDS PostgreSQL
+          </h1>
+          <p class="post-meta">
+            Arquitetura de Software | Banco de Dados | Amazon RDS
+          </p>
+
+          <div class="post-page-content">
+            <section class="post-detail-section">
+              <h2>
+                ☁️ Banco de Dados Gerenciado com Amazon RDS PostgreSQL
+              </h2>
+              <p class="post-detail-text">
+                Como manter um banco de dados confiável sem administrar toda a infraestrutura por trás dele? É justamente essa a proposta do Amazon RDS: simplificar a criação, operação e escalabilidade de bancos relacionais na nuvem.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🐘 PostgreSQL como mecanismo</h2>
+              <p class="post-detail-text">
+                O PostgreSQL é um SGBD relacional e objeto-relacional, robusto e de código aberto. Com o Amazon RDS, é possível provisioná-lo como serviço gerenciado, escolhendo versão, identificador da instância, credenciais, capacidade computacional e armazenamento conforme a necessidade da aplicação.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>⚙️ O que fica sob responsabilidade da AWS?</h2>
+              <p class="post-detail-text">
+                O RDS automatiza tarefas operacionais importantes, como provisionamento da infraestrutura, aplicação de atualizações de manutenção, backups e recuperação. Isso reduz o esforço com atividades de infraestrutura, permitindo que a equipe concentre mais tempo na aplicação, nos dados e nas consultas.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>🛡️ Disponibilidade, segurança e proteção dos dados</h2>
+              <p class="post-detail-text">
+                A implantação pode ser feita em uma única Zona de Disponibilidade (Single-AZ), opção mais econômica para laboratórios e cargas não críticas, ou em Multi-AZ, que mantém recursos em zonas distintas e permite failover automático para aumentar a disponibilidade.
+              </p>
+              <p class="post-detail-text">
+                Também é essencial configurar a VPC e os grupos de segurança para limitar as conexões, evitar exposição pública desnecessária e proteger o tráfego com TLS. A criptografia em repouso, o controle de permissões e a gestão segura das credenciais completam essa estratégia.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>💾 Backup e desempenho</h2>
+              <p class="post-detail-text">
+                O RDS oferece backups automatizados, restauração para um ponto específico no tempo e snapshots manuais. Para escalar leituras, réplicas de leitura podem distribuir consultas. Métricas e alarmes no Amazon CloudWatch ajudam a acompanhar CPU, armazenamento e atividade do banco.
+              </p>
+            </section>
+
+            <section class="post-detail-section">
+              <h2>📌 A escolha correta faz diferença</h2>
+              <p class="post-detail-text">
+                Provisionar um RDS PostgreSQL não é apenas selecionar um mecanismo. É equilibrar custo, desempenho, armazenamento, segurança e disponibilidade. Uma instância pequena pode atender a testes e protótipos; ambientes de produção exigem dimensionamento, monitoramento, políticas de backup e recuperação testadas.
+              </p>
+              <p class="post-detail-text">
+                O serviço gerenciado reduz a carga operacional, mas não elimina a responsabilidade sobre modelagem, permissões, consultas, atualizações planejadas e governança dos dados.
+              </p>
+              <div class="post-actions">
+                <a class="post-back-link" href="./posts_architecture.html"
+                  >Voltar para Postagens Arquitetura de Software</a
+                >
+                <a
+                  class="post-back-link"
+                  href="https://lnkd.in/p/dWYe2VAw"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Ver no LinkedIn</a
+                >
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
